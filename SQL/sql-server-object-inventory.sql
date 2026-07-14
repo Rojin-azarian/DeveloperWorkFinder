@@ -262,16 +262,16 @@ WHERE is_linked = 1;
     One query over all user objects, limited to those modified in the
     last 5 years. Adjust the DATEADD window as needed.
 =============================================================================*/
--- SELECT
---     DB_NAME()  AS DatabaseName,
---     o.type_desc,
---     s.name     AS SchemaName,
---     o.name     AS ObjectName,
---     o.create_date,
---     o.modify_date
--- FROM sys.objects o
--- INNER JOIN sys.schemas s
---     ON o.schema_id = s.schema_id
--- WHERE o.is_ms_shipped = 0
---   AND o.modify_date >= DATEADD(YEAR, -5, GETDATE())
--- ORDER BY o.modify_date DESC;
+ SELECT
+     DB_NAME()  AS DatabaseName,
+     o.type_desc,
+     s.name     AS SchemaName,
+     o.name     AS ObjectName,
+     o.create_date,
+     o.modify_date
+ FROM sys.objects o
+ INNER JOIN sys.schemas s
+    ON o.schema_id = s.schema_id
+ WHERE o.is_ms_shipped = 0
+  AND o.modify_date >= DATEADD(YEAR, -5, GETDATE())
+ORDER BY o.modify_date DESC;
